@@ -1,0 +1,5 @@
+dockerfilenode_modules
+dist
+Dockerfile
+.dockerignore
+.env

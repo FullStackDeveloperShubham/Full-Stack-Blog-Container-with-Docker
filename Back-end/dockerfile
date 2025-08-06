@@ -1,0 +1,28 @@
+# Stage 1: Build
+FROM node:22.14.0 AS build
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+RUN npm run build
+
+# Stage 2: Run
+FROM node:22.14.0
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --omit=dev
+
+COPY --from=build /app/dist ./dist
+
+# No need to copy schema.graphql
+# No need to copy .env unless you actually use it inside the container
+
+EXPOSE 4000
+
+CMD ["node", "dist/index.js"]
